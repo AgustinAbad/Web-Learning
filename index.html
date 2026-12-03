@@ -7,21 +7,17 @@
         <link rel="stylesheet" href="style.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
     </head>
     <body>
         <div id="follow"></div>
         <header class="flexClass">
-            <nav>
-                <div class="link-principal">
+            <nav class="nav-links">
                     <a href="#Inicio" id="logo">Agustin</a>
-                </div>
-                <div class="nav-links">
                     <a href="#SobreMi">Sobre mi</a>
                     <a href="#Proyectos">Proyectos</a>
                     <a href="#Contacto">Contacto</a>
-                    <button id="changeTheme"><img src="./moon.svg" id="imageTheme"></button>
-                </div>
+                    <button id="changeTheme"><img src="./assets/icons-theme/moon.svg" id="imageTheme"></button>
             </nav>
         </header>
 
@@ -51,10 +47,10 @@
                     Contacto
                 </button>
                 <div class="container contactoShow flexClass">
-                    <div class="card flecxClass">
-                        <div class="topcard">
+                    <div class="flexClass card">
+                        <div class="flexClass topcard">
                             <p>Enviame un correo:</p>
-                            <button id="closeButton">X</button>
+                            <button id="closeButton"><img src="./assets/close.svg" id="closeImage"></img></button>
                         </div>
                         <form class="flexClass">
                             <input type="text" id="nameInput" placeholder="Nombre" class="input">

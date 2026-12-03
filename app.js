@@ -14,13 +14,19 @@ const root = document.documentElement;
 const savedTheme = localStorage.getItem("theme");
 const image = document.getElementById("imageTheme");
 if(savedTheme){
-    root.setAttribute("data-theme", savedTheme);
+    if(savedTheme === "dark"){
+        root.setAttribute("data-theme", savedTheme);
+        image.setAttribute("src", "./assets/icons-theme/moon.svg");
+    } else {
+        root.setAttribute("data-theme", savedTheme);
+        image.setAttribute("src", "./assets/icons-theme/sun.svg");
+    }
+    
 }
 btonTheme.addEventListener("click", () =>{
     const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme",nextTheme)
-    const image = document.getElementById("imageTheme");
-    nextTheme === "dark" ? image.setAttribute("src", "./moon.svg") : image.setAttribute("src", "./sun.svg")
+    nextTheme === "dark" ? image.setAttribute("src", "./assets/icons-theme/moon.svg") : image.setAttribute("src", "./assets/icons-theme/sun.svg")
     localStorage.setItem("theme", nextTheme)
 })
 

@@ -5,7 +5,7 @@
 
 /* variables de themes */
 :root {
-  /* === TUS VARIABLES ORIGINALES === */
+  /* === (Modo Oscuro) === */
   --bg-color: rgba(6, 9, 19, 1);                  /* #060913 - Fondo principal */
   --decoration-color: rgba(59, 130, 246, 1);      /* #3B82F6 - Azul eléctrico principal */
   --decoration-hover: rgba(96, 165, 250, 1);      /* #60A5FA - Hover luminoso */
@@ -13,8 +13,6 @@
   --font-special-color: rgba(56, 189, 248, 1);    /* #38BDF8 - Cian técnico (code / badges) */
   --font-secondary-color: rgba(148, 163, 184, 1); /* #94A3B8 - Párrafos y descripciones */
   --shadow-color: rgba(59, 130, 246, 0.25);       /* Resplandor azul sutil */
-
-  /* === NUEVOS TOKENS DE ARQUITECTURA === */
   --surface-color: rgba(15, 22, 41, 1);           /* #0F1629 - Tarjetas, modal y superficies */
   --surface-hover: rgba(22, 32, 58, 1);           /* #16203A - Superficie al pasar el mouse */
   --border-color: rgba(30, 41, 59, 1);            /* #1E293B - Borde sutil neutro */
@@ -22,7 +20,7 @@
 }
 
 [data-theme="light"] {
-  /* === TUS VARIABLES ORIGINALES (Modo Claro) === */
+  /* === (Modo Claro) === */
   --bg-color: rgba(248, 250, 252, 1);             /* #F8FAFC - Blanco frío suave */
   --decoration-color: rgba(37, 99, 235, 1);       /* #2563EB - Azul zafiro intenso */
   --decoration-hover: rgba(29, 78, 216, 1);       /* #1D4ED8 - Azul profundo hover */
@@ -30,8 +28,6 @@
   --font-special-color: rgba(2, 132, 199, 1);     /* #0284C7 - Azul océano para code/badges */
   --font-secondary-color: rgba(71, 85, 105, 1);   /* #475569 - Gris pizarra para lectura */
   --shadow-color: rgba(15, 23, 42, 0.08);         /* Sombra física suave */
-
-  /* === NUEVOS TOKENS DE ARQUITECTURA (Modo Claro) === */
   --surface-color: rgba(255, 255, 255, 1);        /* #FFFFFF - Tarjetas blancas puras */
   --surface-hover: rgba(241, 245, 249, 1);        /* #F1F5F9 - Gris azulado tenue hover */
   --border-color: rgba(226, 232, 240, 1);         /* #E2E8F0 - Borde fino limpio */
@@ -45,7 +41,8 @@
     padding: 0;
     box-sizing: border-box;
 }
-* {
+
+*{
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
@@ -53,7 +50,7 @@
 body{
     color: var(--font-primary-color);
     background-color: var(--bg-color);
-    font-family: 'Rubik', regular;
+    font-family: 'Rubik', sans-serif;
 }
 
 
@@ -112,7 +109,7 @@ html{
     display: flex;
     align-items: center;
     margin-right: min(0.5rem, 3rem);
-    font-size: clamp(0.5rem, 1.25rem, 3rem);
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
     font-weight: bold;
 }
 
@@ -157,6 +154,9 @@ a:hover{
 }
 
 
+/*/////////////////////////////////*/
+/* main configuracion */
+/*/////////////////////////////////*/
 
 code{
     color: var(--font-special-color);
@@ -361,7 +361,8 @@ section[id] {
 
 #contactButton:hover{
     border-radius: 50px;
-    scale: 1.3;
+    transform: translateX( 3px);
+    transform: translateY( -3px);
     margin: 10px 20px;
     box-shadow: 0px 5px 10px 10px var(--shadow-color);
 }

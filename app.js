@@ -8,7 +8,7 @@ function toggleContact(){
 bton.addEventListener('click', toggleContact);
 btonCancel.addEventListener('click', toggleContact);
 
-
+/*REVISAR*/
 const btonTheme = document.getElementById('changeTheme');
 const root = document.documentElement;
 const savedTheme = localStorage.getItem("theme");

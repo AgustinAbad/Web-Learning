@@ -3,7 +3,9 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Document</title>
+        <title>Agustín Abad | Ingeniería en Computación & Desarrollo Web</title>
+        <meta name="description" content="Portfolio de Agustín Abad, estudiante de Ingeniería en Computación (UdelaR) y desarrollador de software.">
+        <link rel="icon" type="image/svg+xml" href="./assets/icons-theme/moon.svg">
         <link rel="stylesheet" href="style.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,23 +13,36 @@
     </head>
     <body>
         <div id="follow"></div>
+        <!-- Navegación principal y selector de tema -->
         <header class="flexClass">
             <nav class="nav-links">
-                    <a href="#Inicio" id="logo">Agustin</a>
-                    <a href="#SobreMi">Sobre mi</a>
-                    <a href="#Proyectos">Proyectos</a>
-                    <a href="#Contacto">Contacto</a>
-                    <button id="changeTheme"><img src="./assets/icons-theme/moon.svg" id="imageTheme"></button>
+                <a href="#Inicio" id="logo">Agustin</a>
+                <a href="#SobreMi" class="linkNav">Sobre mi</a>
+                <a href="#Proyectos" class="linkNav">Proyectos</a>
+                <a href="#Contacto" class="linkNav">Contacto</a>
+                <button id="changeTheme"><img src="./assets/icons-theme/moon.svg" id="imageTheme"></button>
             </nav>
         </header>
-
+        <section class="scrollSide">
+            <span class="iconScroll" id="1"></span>
+            <span class="iconScroll" id="2"></span>
+            <span class="iconScroll" id="3"></span>
+            <span class="iconScroll" id="4"></span>
+        </section>
         <main>
+            <!-- Presentación principal -->
             <section id="Inicio" class="sectionClass flexClass">
-                <code>Agustin@fedora$ npm run dev</code>
+                <code>agustin@arch:/home$ npm run dev</code>
                 <h1>Agustin Abad</h1>
                 <h2>Estudiante de ingenieria en Computación (UdelaR)</h2>
+                <div>
+                    <a href="#SobreMi" class="knowMore">
+                        <p>Conocer más ↓</p>
+                    </a>
+                </div>
             </section>
-            
+
+            <!-- Perfil, enlaces y listas que completa app.js -->
             <section id="SobreMi" class="sectionClass grid">
                 <div class="presentationCard">
                     <div id="descripcion">
@@ -38,23 +53,28 @@
                             <p>Soy estudiante de Ingeniería en Computación en la Universidad de la República, interesado en el desarrollo de software, el análisis de datos y la construcción de soluciones tecnológicas.</p>
                         </div>
                         <div class="btonContactos">
-                            <a class="conection git">gitHub</a>
-                            <a class="conection linkedin">Linkedin</a>
+                            <a href="https://github.com/AgustinAbad" class="conection git" target="_blank" rel="noopener noreferrer">gitHub</a>
+                            <a href="www.linkedin.com/in/agustin-abad" class="conection linkedin" target="_blank" rel="noopener noreferrer" >Linkedin</a>
                             <a class="conection contact" href="#Contacto">Contacto</a>
                         </div>
                     </div>
                 </div>
-                <div class="tecnologiesCard">
-                    <h3>Tecnologias</h3>
-                </div>
-                <div class="toolsCard">
-                    <h3>Herramientas</h3>
-                </div>
-                <div class="habilitiesCard">
-                    <h3>Habilidades</h3>
+                <div class="subCards">
+                    <div class="flexCards">
+                        <div id="tecnologias" class="tecnologiesCard presCards">
+                            <h3>Tecnologias</h3>
+                        </div>
+                        <div id="herramientas" class="toolsCard presCards" >
+                            <h3>Herramientas</h3>
+                        </div>
+                        <div id="habilidades" class="habilitiesCard presCards">
+                            <h3>Habilidades</h3>
+                        </div>
+                    </div>
                 </div>
             </section>
 
+            <!-- app.js inserta las tarjetas de proyectos en este contenedor -->
             <section id="Proyectos" class="sectionClass flexClass">
                 <h2>Proyectos</h2>
                 <div id="project-container">
@@ -62,28 +82,77 @@
                 </div>
             </section>
 
+            <!-- Acciones de contacto y formulario modal -->
             <section id="Contacto" class="sectionClass flexClass">
-                <h2>Contacto</h2>
-                <p>Puedes contactarme a través del formulario en el pie de página o enviarme un correo directamente.</p>
-                <button id="contactButton" class="bton">
-                    Contacto
-                </button>
-                <div class="container contactoShow flexClass">
-                    <div class="flexClass card">
-                        <div class="flexClass topcard">
-                            <p>Enviame un correo:</p>
-                            <button id="closeButton"><img src="./assets/close.svg" id="closeImage"></button>
+                <div class="contact-wrapper">
+                    <span class="section-tag">¿Hablamos?</span>
+                    <h2>Contacto</h2>
+                    <p class="contact-subtitle">
+                        ¿Tenés una propuesta, proyecto o consulta técnica? Escribime directamente o copiá mi correo con un clic.
+                    </p>
+
+                    <!-- Acciones directas de contacto -->
+                    <div class="contact-actions">
+                        <button id="contactButton" class="bton">Enviar mensaje</button>
+                        <button id="copyEmailBtn" class="bton-secondary" type="button">
+                            <span id="emailText">agustin.abad@ejemplo.com</span>
+                            <span id="copyBadge" class="copy-badge">Copiar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modal de Contacto -->
+                <div id="contactModal" class="container contactoShow">
+                    <div class="card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+                        <div class="topcard">
+                            <div>
+                                <h3 id="modalTitle">Nuevo mensaje</h3>
+                                <p class="modal-desc">Completá los campos y te respondo a la brevedad.</p>
+                            </div>
+                            <button id="closeButton" type="button" aria-label="Cerrar formulario">
+                                <img src="./assets/close.svg" id="closeImage" alt="Cerrar">
+                            </button>
                         </div>
-                        <form class="flexClass">
-                            <input type="text" id="nameInput" placeholder="Nombre" class="input">
-                            <input type="text" id="subjectInput" placeholder="Asunto" class="input">
-                            <input type="email" id="emailInput" placeholder="email@example.com" class="input">
-                            <textarea id="messageInput" placeholder="Mensaje" class="input"></textarea>
-                            <button id="sendButton" class="bton">Enviar</button>
+
+                        <form id="contactForm" class="contact-form" novalidate>
+                            <div class="form-group">
+                                <label for="nameInput">Nombre</label>
+                                <input type="text" id="nameInput" name="name" placeholder="Tu nombre" class="input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emailInput">Correo electrónico</label>
+                                <input type="email" id="emailInput" name="email" placeholder="nombre@empresa.com" class="input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subjectInput">Asunto</label>
+                                <input type="text" id="subjectInput" name="subject" placeholder="Propuesta laboral / Consulta" class="input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="messageInput">Mensaje</label>
+                                <textarea id="messageInput" name="message" placeholder="Contame sobre tu proyecto..." class="input textarea-input" required></textarea>
+                            </div>
+
+                            <!-- Contenedor dinámico para errores o confirmación -->
+                            <p id="formFeedback" class="form-feedback" aria-live="polite"></p>
+
+                            <button type="submit" id="sendButton" class="bton btn-full">Enviar mensaje</button>
                         </form>
                     </div>
                 </div>
             </section>
+            <footer class="site-footer">
+    <div class="footer-content">
+        <p>© <span id="currentYear"></span> Agustín Abad. Construido desde cero con HTML, CSS y JS.</p>
+        <div class="footer-links">
+            <a href="https://github.com/AgustinAbad" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="#Inicio">Volver arriba ↑</a>
+        </div>
+    </div>
+</footer>
         </main>
         <script src="app.js"></script>
     </body>
